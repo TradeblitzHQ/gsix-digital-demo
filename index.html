@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seacoast Paws | Professional Pet Care & Dog Walking</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #12355b;
+      --primary-dark: #0a1f36;
+      --teal: #2a9d8f;
+      --teal-light: #e8f5f3;
+      --accent: #f4a261;
+      --accent-hover: #e76f51;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text: #1e293b;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px -5px rgba(18, 53, 91, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif; background-color: var(--bg); color: var(--text); line-height: 1.6; }
+    
+    .demo-bar {
+      background: linear-gradient(90deg, #12355b, #2a9d8f);
+      color: #ffffff;
+      text-align: center;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+    }
+    .demo-badge {
+      background: var(--accent);
+      color: var(--primary-dark);
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    header {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 41px;
+      z-index: 90;
+    }
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: 22px;
+    }
+    .brand span { color: var(--teal); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { text-decoration: none; color: var(--text-muted); font-weight: 600; font-size: 15px; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--primary); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--accent);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px rgba(244, 162, 97, 0.35);
+    }
+    .btn:hover { background: var(--accent-hover); color: #fff; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--primary); border: 1.5px solid var(--border); box-shadow: none; }
+    .btn-outline:hover { background: var(--teal-light); border-color: var(--teal); color: var(--teal); }
+
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 70px 24px 80px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--teal-light);
+      color: var(--teal);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 20px;
+    }
+    .hero h1 { font-size: clamp(34px, 4.5vw, 52px); line-height: 1.15; color: var(--primary); font-weight: 800; margin-bottom: 20px; }
+    .hero p { font-size: 18px; color: var(--text-muted); margin-bottom: 32px; max-width: 520px; }
+    .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-card {
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      border-radius: 24px;
+      padding: 40px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      box-shadow: 0 20px 40px rgba(18, 53, 91, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-card::after {
+      content: '🐾';
+      position: absolute;
+      right: -20px;
+      bottom: -20px;
+      font-size: 160px;
+      opacity: 0.12;
+    }
+    .stat-badge { font-size: 40px; font-weight: 800; line-height: 1; margin-bottom: 8px; color: var(--accent); }
+
+    section { padding: 80px 24px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    .section-header { text-align: center; max-width: 640px; margin: 0 auto 50px; }
+    .section-header h2 { font-size: 34px; color: var(--primary); font-weight: 800; margin-bottom: 12px; }
+    .section-header p { font-size: 16px; color: var(--text-muted); }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s;
+    }
+    .service-card:hover { transform: translateY(-4px); }
+    .service-icon { font-size: 40px; margin-bottom: 16px; }
+    .service-card h3 { font-size: 20px; color: var(--primary); margin-bottom: 10px; }
+    .service-card p { font-size: 15px; color: var(--text-muted); flex-grow: 1; margin-bottom: 20px; }
+    .price-tag { font-size: 22px; font-weight: 800; color: var(--teal); }
+
+    .reviews-section { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .review-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .stars { color: #f59e0b; font-size: 18px; margin-bottom: 12px; }
+    .review-text { font-size: 15px; color: var(--text); font-style: italic; margin-bottom: 16px; }
+    .author { font-weight: 700; font-size: 14px; color: var(--primary); }
+
+    .booking-wrapper {
+      background: linear-gradient(135deg, #0a1f36, #12355b);
+      border-radius: 24px;
+      padding: 50px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .booking-form {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 32px;
+      color: var(--text);
+    }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    #confirmation-alert {
+      display: none;
+      background: var(--teal-light);
+      color: var(--teal);
+      border: 1px solid var(--teal);
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 16px;
+      text-align: center;
+    }
+
+    footer { background: var(--primary-dark); color: #94a3b8; padding: 40px 24px 80px; font-size: 14px; }
+    .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+    .footer-inner a { color: var(--accent); text-decoration: none; }
+
+    .mobile-float-cta {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      left: 20px;
+      z-index: 99;
+    }
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; padding: 40px 20px; }
+      .nav-links { display: none; }
+      .booking-wrapper { grid-template-columns: 1fr; padding: 28px; }
+      .mobile-float-cta { display: block; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-bar">
+    <span class="demo-badge">Live Interactive Prototype</span>
+    <span>Demonstration designed & deployed by <strong>GSix Digital</strong></span>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">🐾 Seacoast <span>Paws</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#coverage">Service Area</a>
+        <a href="#book">Online Booking</a>
+        <a href="tel:2075550123" class="btn btn-outline" style="padding: 8px 18px; font-size: 13px;">📞 (207) 555-0123</a>
+      </div>
+      <a href="#book" class="btn">Book Now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="hero-tag">🐕 Trusted Seacoast Pet Care</div>
+        <h1>Reliable Dog Walking & Care in Kittery & York</h1>
+        <p>Fully insured, background checked, and on time. We give your pets the personalized care, exercise, and love they deserve every day.</p>
+        <div class="hero-actions">
+          <a href="#book" class="btn">Schedule a Walk</a>
+          <a href="#services" class="btn btn-outline">Explore Rates</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="stat-badge">100%</div>
+        <h3 style="font-size: 22px; margin-bottom: 8px;">Guaranteed Reliability</h3>
+        <p style="font-size: 14px; opacity: 0.9;">GPS-tracked walks, instant photo updates upon completion, and direct SMS communication with your assigned caregiver.</p>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <h2>Our Core Care Services</h2>
+          <p>Transparent pricing, flexible schedules, and zero long-term commitments.</p>
+        </div>
+        <div class="grid-3">
+          <div class="service-card">
+            <div class="service-icon">🦮</div>
+            <h3>Neighborhood Pack & Solo Walks</h3>
+            <p>Custom 30 or 60-minute neighborhood walks tailored to your dog's energy level, route preference, and health needs.</p>
+            <div class="price-tag">From $25 / walk</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🏡</div>
+            <h3>In-Home Pet Sitting & Overnights</h3>
+            <p>Keep your pet comfortable in their familiar environment while you travel. Includes feeding, medication, walks, and mail pickup.</p>
+            <div class="price-tag">From $45 / visit</div>
+          </div>
+          <div class="service-card">
+            <div class="service-icon">🐾</div>
+            <h3>Puppy Check-Ins & Potty Breaks</h3>
+            <p>15-minute midday visits focused on house-training reinforcement, playtime, fresh water, and cuddle time for growing puppies.</p>
+            <div class="price-tag">From $20 / visit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Trusted By Kittery Neighbors</h2>
+          <p>Read real verified feedback from pet owners in our community.</p>
+        </div>
+        <div class="grid-3">
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Always punctual and sends great photo updates. Our golden retriever waits by the door every Tuesday morning!"</p>
+            <div class="author">— Sarah M., Kittery Foreside</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"The online booking is effortless. It takes me 30 seconds on my phone to lock in visits for our work trips."</p>
+            <div class="author">— David T., Kittery Point</div>
+          </div>
+          <div class="review-card">
+            <div class="stars">★★★★★</div>
+            <p class="review-text">"Absolute peace of mind. Professional, responsive, and treated our elderly terrier like family."</p>
+            <div class="author">— Elena R., York Harbor</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="book">
+      <div class="container">
+        <div class="booking-wrapper">
+          <div>
+            <h2 style="font-size: 36px; margin-bottom: 16px; color: #fff;">Book Your First Walk Online</h2>
+            <p style="font-size: 16px; opacity: 0.9; margin-bottom: 24px;">Complete this quick form to reserve your spot. We will confirm your availability within 2 business hours.</p>
+            <div style="font-size: 14px; opacity: 0.85;">
+              📍 <strong>Coverage Area:</strong> Kittery, Kittery Point, York, and Eliot.<br>
+              🕒 <strong>Hours:</strong> Monday – Saturday: 7:00 AM – 6:00 PM
+            </div>
+          </div>
+
+          <div class="booking-form">
+            <form id="demo-form" onsubmit="event.preventDefault(); document.getElementById('confirmation-alert').style.display='block'; this.reset();">
+              <div class="form-group">
+                <label>Your Name</label>
+                <input type="text" placeholder="e.g. Amanda Jones" required>
+              </div>
+              <div class="form-group">
+                <label>Phone Number (Tap-friendly)</label>
+                <input type="tel" placeholder="(207) 555-0199" required>
+              </div>
+              <div class="form-group">
+                <label>Select Service</label>
+                <select>
+                  <option>30-Minute Daily Walk</option>
+                  <option>60-Minute Adventure Walk</option>
+                  <option>In-Home Pet Sitting</option>
+                  <option>Puppy Check-In</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Dog Breed & Special Notes</label>
+                <textarea rows="3" placeholder="Tell us your dog's name, age, and routine..."></textarea>
+              </div>
+              <button type="submit" class="btn" style="width: 100%;">Submit Care Request</button>
+              <div id="confirmation-alert">
+                ✓ Booking request received! On a live client site, this routes directly to your phone via SMS/email.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>Seacoast Paws Pet Services</strong> &bull; Kittery, Maine<br>
+        <span style="font-size: 12px;">Interactive Mockup Site Designed by <a href="#">GSix Digital</a> (GSix Strategic Holdings, LLC).</span>
+      </div>
+      <div>
+        <a href="#services" style="margin-right: 14px;">Services</a>
+        <a href="#book">Reserve Online</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-float-cta">
+    <a href="#book" class="btn" style="width: 100%; box-shadow: 0 10px 25px rgba(0,0,0,0.3);">📅 Request a Walk Online</a>
+  </div>
+
+</body>
+</html>
