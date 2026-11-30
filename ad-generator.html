@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GSix Digital — Client Ad Mockup Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #12355b;
+      --teal: #2a9d8f;
+      --accent: #f4a261;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #1e293b;
+      --text-muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--accent);
+    }
+    .header-brand { font-size: 20px; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+    .header-brand span { color: var(--accent); }
+    .header-tag { font-size: 12px; background: rgba(255,255,255,0.15); padding: 4px 12px; border-radius: 20px; }
+
+    .main-layout {
+      max-width: 1400px;
+      margin: 30px auto;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 30px;
+      align-items: flex-start;
+    }
+
+    /* Generator Controls */
+    .controls-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.04);
+      position: sticky;
+      top: 20px;
+    }
+    .controls-panel h2 { font-size: 18px; color: var(--primary); font-weight: 800; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: var(--primary); margin-bottom: 5px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-family: inherit;
+      color: var(--text);
+      transition: border-color 0.2s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+    }
+    .quick-preset-btns { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 16px; }
+    .preset-btn {
+      background: #f1f5f9;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .preset-btn:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    /* Live Preview Section */
+    .previews-section { display: flex; flex-direction: column; gap: 28px; }
+    .section-title { font-size: 16px; font-weight: 800; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .ad-card {
+      background: #fff;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 24px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    }
+
+    /* 1. Google Search Render */
+    .google-box { font-family: 'Roboto', Arial, sans-serif; }
+    .g-badge { font-size: 12px; font-weight: 700; color: #202124; margin-bottom: 4px; }
+    .g-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .g-icon { width: 22px; height: 22px; background: #e8f0fe; color: #1a73e8; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .g-domain { font-size: 12px; color: #202124; }
+    .g-title { font-size: 19px; color: #1a0dab; font-weight: 400; line-height: 1.3; margin-bottom: 4px; }
+    .g-snippet { font-size: 13.5px; color: #4d5156; line-height: 1.5; margin-bottom: 12px; }
+    .g-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-top: 1px solid #dadce0; padding-top: 12px; }
+    .g-sublink a { font-size: 13px; color: #1a0dab; text-decoration: none; font-weight: 500; }
+    .g-sublink p { font-size: 11.5px; color: #70757a; margin-top: 2px; }
+
+    /* 2. Meta Feed Render */
+    .meta-box { max-width: 520px; border: 1px solid #e4e6eb; border-radius: 10px; overflow: hidden; background: #fff; }
+    .meta-head { padding: 12px; display: flex; align-items: center; gap: 10px; }
+    .meta-avatar { width: 38px; height: 38px; border-radius: 50%; background: var(--teal); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .meta-info strong { font-size: 13px; color: #050505; display: block; }
+    .meta-info span { font-size: 11px; color: #65676b; }
+    .meta-text { padding: 0 12px 10px; font-size: 13px; color: #050505; }
+    .meta-banner {
+      height: 200px;
+      background: linear-gradient(135deg, var(--primary), var(--teal));
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .meta-banner h3 { font-size: 24px; font-weight: 800; line-height: 1.2; margin-bottom: 6px; }
+    .meta-banner p { font-size: 13px; opacity: 0.95; }
+    .meta-bar { padding: 10px 12px; background: #f0f2f5; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e4e6eb; }
+    .meta-bar-text span { font-size: 10px; text-transform: uppercase; color: #65676b; }
+    .meta-bar-text strong { font-size: 13px; color: #050505; display: block; }
+    .meta-btn { background: #e4e6eb; color: #050505; font-size: 12px; font-weight: 700; padding: 6px 14px; border-radius: 6px; }
+
+    /* 3. Google Guaranteed Render */
+    .lsa-box { max-width: 480px; border: 1.5px solid #137333; border-radius: 12px; padding: 18px; background: #f6fbf7; }
+    .lsa-badge { color: #137333; font-size: 12px; font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 4px; }
+    .lsa-name { font-size: 18px; font-weight: 800; color: #202124; }
+    .lsa-rating { color: #e37400; font-size: 13px; font-weight: 700; margin: 4px 0 8px; }
+    .lsa-tag { font-size: 12px; color: #3c4043; margin-bottom: 4px; }
+    .lsa-call-btn { display: inline-block; background: #1a73e8; color: #fff; padding: 8px 18px; border-radius: 8px; font-size: 12.5px; font-weight: 700; text-decoration: none; margin-top: 10px; }
+
+    @media (max-width: 900px) {
+      .main-layout { grid-template-columns: 1fr; }
+      .controls-panel { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-brand">🚀 GSix <span>Digital</span></div>
+    <div class="header-tag">Interactive Client Ad Mockup Generator</div>
+  </header>
+
+  <div class="main-layout">
+    <!-- Controls Sidebar -->
+    <div class="controls-panel">
+      <h2>⚙️ Campaign Parameters</h2>
+
+      <div class="form-group">
+        <label>Quick Presets</label>
+        <div class="quick-preset-btns">
+          <button class="preset-btn" onclick="loadPreset('dog')">🐾 Dog Walker</button>
+          <button class="preset-btn" onclick="loadPreset('cleaning')">✨ Cleaners</button>
+          <button class="preset-btn" onclick="loadPreset('butcher')">🥩 Meat Market</button>
+          <button class="preset-btn" onclick="loadPreset('massage')">💆 Massage</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="bizName" value="Seacoast Paws Pet Care" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Location / Neighborhood</label>
+        <input type="text" id="bizLoc" value="Kittery & York, ME" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Domain / URL</label>
+        <input type="text" id="bizUrl" value="seacoastpaws.com" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Primary Phone</label>
+        <input type="text" id="bizPhone" value="(207) 555-0123" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Google Search Headline</label>
+        <input type="text" id="gHeadline" value="Reliable Dog Walking in Kittery | Insured & Local Caregiver" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Google Ad Snippet</label>
+        <textarea id="gSnippet" rows="3" oninput="updateAll()">Need a trusted walker this week? GPS-tracked walks, midday puppy visits, and easy online scheduling. Fully insured & background checked in Kittery & York.</textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Social Offer Hook</label>
+        <input type="text" id="socialHook" value="First Walk Free With Any Weekly Plan" oninput="updateAll()">
+      </div>
+
+      <div class="form-group">
+        <label>Social Subtitle</label>
+        <input type="text" id="socialSub" value="Trusted by 30+ Seacoast neighbors • 5.0 ★ Rated" oninput="updateAll()">
+      </div>
+    </div>
+
+    <!-- Live Render Area -->
+    <div class="previews-section">
+
+      <!-- Google Search Ad -->
+      <div class="ad-card">
+        <div class="section-title">🔍 1. Google High-Intent Search Ad Preview</div>
+        <div class="google-box" style="margin-top: 16px;">
+          <div class="g-badge">Sponsored</div>
+          <div class="g-meta">
+            <div class="g-icon" id="previewFavicon">🐾</div>
+            <span class="g-domain" id="previewDomain">seacoastpaws.com › kittery-me</span>
+          </div>
+          <div class="g-title" id="previewGTitle">Reliable Dog Walking in Kittery | Insured & Local Caregiver</div>
+          <div class="g-snippet" id="previewGSnippet">Need a trusted walker this week? GPS-tracked walks, midday puppy visits, and easy online scheduling. Fully insured & background checked in Kittery & York.</div>
+          <div class="g-links">
+            <div class="g-sublink">
+              <a href="#">Instant Pricing ($25+)</a>
+              <p>Transparent rates & plans</p>
+            </div>
+            <div class="g-sublink">
+              <a href="#">Book Online in 30s</a>
+              <p>Reserve care on your phone</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meta Feed Ad -->
+      <div class="ad-card">
+        <div class="section-title">📱 2. Facebook & Instagram Feed Ad Preview</div>
+        <div class="meta-box" style="margin-top: 16px;">
+          <div class="meta-head">
+            <div class="meta-avatar" id="previewMetaIcon">🐾</div>
+            <div class="meta-info">
+              <strong id="previewMetaBiz">Seacoast Paws Pet Care</strong>
+              <span>Sponsored • <span id="previewMetaLoc">Kittery & York, ME</span> &bull; 🌐</span>
+            </div>
+          </div>
+          <div class="meta-text" id="previewMetaText">
+            Working long hours or planning a trip? Let your pup enjoy energized, GPS-tracked neighborhood walks right here! 🐕
+          </div>
+          <div class="meta-banner">
+            <h3 id="previewSocialHook">First Walk Free With Any Weekly Plan</h3>
+            <p id="previewSocialSub">Trusted by 30+ Seacoast neighbors • 5.0 ★ Rated</p>
+          </div>
+          <div class="meta-bar">
+            <div class="meta-bar-text">
+              <span id="previewBarUrl">seacoastpaws.com</span>
+              <strong>Schedule Your Service Online</strong>
+            </div>
+            <span class="meta-btn">Book Now</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Guaranteed -->
+      <div class="ad-card">
+        <div class="section-title">🛡️ 3. Google Guaranteed Pay-Per-Lead Ad Preview</div>
+        <div class="lsa-box" style="margin-top: 16px;">
+          <div class="lsa-badge">✓ Google Guaranteed</div>
+          <div class="lsa-name" id="previewLsaName">Seacoast Paws Pet Care</div>
+          <div class="lsa-rating">5.0 ★★★★★ (26 reviews)</div>
+          <div class="lsa-tag">📍 Serves <span id="previewLsaLoc">Kittery & York, ME</span></div>
+          <div class="lsa-tag">🛡️ Licensed, Background Checked & Insured</div>
+          <a class="lsa-call-btn" href="#" id="previewLsaPhone">📞 Call (207) 555-0123</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function updateAll() {
+      const biz = document.getElementById('bizName').value;
+      const loc = document.getElementById('bizLoc').value;
+      const url = document.getElementById('bizUrl').value;
+      const phone = document.getElementById('bizPhone').value;
+      const gTitle = document.getElementById('gHeadline').value;
+      const gSnippet = document.getElementById('gSnippet').value;
+      const socialHook = document.getElementById('socialHook').value;
+      const socialSub = document.getElementById('socialSub').value;
+
+      document.getElementById('previewDomain').innerText = url + ' › ' + loc.toLowerCase().replace(/[^a-z0-9]/g, '-');
+      document.getElementById('previewGTitle').innerText = gTitle;
+      document.getElementById('previewGSnippet').innerText = gSnippet;
+
+      document.getElementById('previewMetaBiz').innerText = biz;
+      document.getElementById('previewMetaLoc').innerText = loc;
+      document.getElementById('previewSocialHook').innerText = socialHook;
+      document.getElementById('previewSocialSub').innerText = socialSub;
+      document.getElementById('previewBarUrl').innerText = url;
+
+      document.getElementById('previewLsaName').innerText = biz;
+      document.getElementById('previewLsaLoc').innerText = loc;
+      document.getElementById('previewLsaPhone').innerText = '📞 Call ' + phone;
+    }
+
+    const presets = {
+      dog: {
+        biz: "Seacoast Paws Pet Care",
+        loc: "Kittery & York, ME",
+        url: "seacoastpaws.com",
+        phone: "(207) 555-0123",
+        gTitle: "Reliable Dog Walking in Kittery | Insured & Local Caregiver",
+        gSnippet: "Need a trusted walker this week? GPS-tracked walks, midday puppy visits, and easy online scheduling. Fully insured & background checked in Kittery & York.",
+        socialHook: "First Walk Free With Any Weekly Plan",
+        socialSub: "Trusted by 30+ Seacoast neighbors • 5.0 ★ Rated"
+      },
+      cleaning: {
+        biz: "Perham Cleaning Services",
+        loc: "Kittery & Seacoast, ME",
+        url: "perhamcleaningservices.com",
+        phone: "(207) 994-4472",
+        gTitle: "Top-Rated House & Office Cleaning in Kittery | Instant Quotes",
+        gSnippet: "Fast, reliable home cleaning and vacation rental turnover. Eco-friendly products, vetted cleaners, and 100% satisfaction guaranteed. Get your free instant estimate today.",
+        socialHook: "$30 Off Your First Deep Cleaning",
+        socialSub: "Local, Insured & Trusted Across York County • 5.0 ★"
+      },
+      butcher: {
+        biz: "Carl's Meat Market",
+        loc: "Kittery, ME (25 State Rd)",
+        url: "carlsmeatmarket.com",
+        phone: "(207) 439-1234",
+        gTitle: "Prime Cuts & Fresh Meats in Kittery | Carl's Meat Market",
+        gSnippet: "Hand-cut steaks, artisanal sausages, fresh poultry and specialty provisions right on State Road. Order your holiday roasts or freezer packs online today.",
+        socialHook: "Reserve Your Holiday Roast Online",
+        socialSub: "Kittery's Neighborhood Butcher Since 1980 • Fresh Daily"
+      },
+      massage: {
+        biz: "North Star Therapeutic Massage",
+        loc: "Kittery Foreside, ME",
+        url: "northstarmassageme.com",
+        phone: "(207) 555-0199",
+        gTitle: "Licensed Massage Therapy in Kittery | Deep Tissue & Sports",
+        gSnippet: "Relieve chronic tension and muscle pain with customized therapeutic massage sessions. Easy online booking, private studio on Kittery Foreside.",
+        socialHook: "20% Off Your Initial 60-Min Session",
+        socialSub: "Licensed Therapist • Pain Relief & Recovery"
+      }
+    };
+
+    function loadPreset(key) {
+      const p = presets[key];
+      document.getElementById('bizName').value = p.biz;
+      document.getElementById('bizLoc').value = p.loc;
+      document.getElementById('bizUrl').value = p.url;
+      document.getElementById('bizPhone').value = p.phone;
+      document.getElementById('gHeadline').value = p.gTitle;
+      document.getElementById('gSnippet').value = p.gSnippet;
+      document.getElementById('socialHook').value = p.socialHook;
+      document.getElementById('socialSub').value = p.socialSub;
+      updateAll();
+    }
+  </script>
+</body>
+</html>
